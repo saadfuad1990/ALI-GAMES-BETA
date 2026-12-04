@@ -15,15 +15,17 @@ jobs:
           java-version: '17'
           cache: gradle
       - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk AliGames.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk FALAK.apk && cp FALAK.apk AliGames.apk
       - uses: actions/upload-artifact@v4
         with:
           name: HexOrbitBattle-apk
-          path: AliGames.apk
+          path: FALAK.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Ali Games - آخر نسخة
-          body: نزّل ملف AliGames.apk ونصّبه على التلفون.
-          files: AliGames.apk
+          name: FALAK - آخر نسخة
+          body: نزّل ملف FALAK.apk ونصّبه على التلفون.
+          files: |
+            FALAK.apk
+            AliGames.apk
           make_latest: true
