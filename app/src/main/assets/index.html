@@ -234,17 +234,17 @@ const scene=new T.Scene();scene.fog=new T.FogExp2(0x0b0d1c,.016);
 if(T.RoomEnvironment){const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}
 const cam=new T.PerspectiveCamera(48,16/9,.1,300);
 let comp=null,fxaa=null,bloomP=null,vig=null;
-if(T.EffectComposer&&T.UnrealBloomPass){comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(scene,cam));
+let MSAA=false;if(T.EffectComposer&&T.UnrealBloomPass){let rt;if(R.capabilities.isWebGL2&&T.WebGLMultisampleRenderTarget){rt=new T.WebGLMultisampleRenderTarget(256,256,{format:T.RGBAFormat});rt.samples=4;MSAA=true}comp=new T.EffectComposer(R,rt);comp.addPass(new T.RenderPass(scene,cam));
  bloomP=new T.UnrealBloomPass(new T.Vector2(256,144),.8,.45,.82);comp.addPass(bloomP);
  if(T.VignetteShader){vig=new T.ShaderPass(T.VignetteShader);vig.uniforms.offset.value=1.05;vig.uniforms.darkness.value=1.15;comp.addPass(vig)}
  if(T.FXAAShader){fxaa=new T.ShaderPass(T.FXAAShader);comp.addPass(fxaa)}}
 let Q=2,qMode=-1;try{const s=localStorage.getItem('hexq');if(s!==null)qMode=+s}catch(e){}if(qMode>=0)Q=qMode;
 function resize(){const w=screen.clientWidth,h=screen.clientHeight;if(!w||!h)return;R.setSize(w,h,false);if(comp)comp.setSize(w,h);
  if(bloomP)bloomP.resolution.set(w/(Q===3?2:4),h/(Q===3?2:4));if(fxaa){const pr=R.getPixelRatio();fxaa.uniforms.resolution.value.set(1/(w*pr),1/(h*pr))}cam.aspect=w/h;cam.updateProjectionMatrix()}
-function applyQ(){const dpr=devicePixelRatio||1;R.setPixelRatio([1,MOBILE?1.5:1.25,Math.min(2,dpr),Math.min(3,dpr)][Q]);if(comp&&comp.setPixelRatio)comp.setPixelRatio(R.getPixelRatio());
- const sh=Q>=1;if(R.shadowMap.enabled!==sh){R.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)}})}
- R.shadowMap.type=Q>=2?T.PCFSoftShadowMap:T.PCFShadowMap;const sm=Q===3?(MOBILE?2048:4096):Q===2?2048:1024;sun.shadow.mapSize.set(sm,sm);if(bloomP)bloomP.enabled=Q>=1;if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
- if(fxaa)fxaa.enabled=Q>=1&&R.getPixelRatio()<1.6;resize();
+function applyQ(){const dpr=devicePixelRatio||1;R.setPixelRatio([1,Math.min(2,dpr),Math.min(2,dpr),Math.min(3,dpr)][Q]);if(comp&&comp.setPixelRatio)comp.setPixelRatio(R.getPixelRatio());
+ const sh=Q>=2;if(R.shadowMap.enabled!==sh){R.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)}})}
+ R.shadowMap.type=Q>=2?T.PCFSoftShadowMap:T.PCFShadowMap;const sm=Q===3?(MOBILE?2048:4096):Q===2?2048:1024;sun.shadow.mapSize.set(sm,sm);if(bloomP)bloomP.enabled=Q>=2;if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+ if(fxaa)fxaa.enabled=!MSAA;resize();
  document.querySelectorAll('#qrow .btn').forEach(b=>b.classList.toggle('sel',+b.dataset.q===qMode))}
 const sizeObs=new ResizeObserver(resize);sizeObs.observe(screen);
 screen.addEventListener('touchmove',e=>{if(!e.target.closest('.grid'))e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault());
