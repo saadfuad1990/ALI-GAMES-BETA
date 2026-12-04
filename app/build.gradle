@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hexorbit.battle'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hexorbit.battle'
+        minSdk 24
+        targetSdk 34
+        versionCode 6
+        versionName '4.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
