@@ -97,11 +97,11 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
 .mode{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px 10px;cursor:pointer;min-height:44px}
 .mode b{display:block;font-size:clamp(26px,4vw,44px);color:var(--teal);line-height:1.1}
 .mode:hover,.mode:focus-visible{border-color:var(--teal);outline:none}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(860px,100%);max-height:78%;overflow-y:auto;touch-action:pan-y;padding:2px}
-.pick{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--c);border-radius:10px;padding:4px 4px 6px;cursor:pointer;min-height:44px;line-height:1.2;display:flex;flex-direction:column;align-items:center}
-.pick img{height:clamp(56px,15vh,130px);width:auto;max-width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:6px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,1vh,8px);width:min(860px,100%);height:min(78%,560px);padding:2px}
+.pick{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--c);border-radius:10px;padding:3px 3px 4px;cursor:pointer;min-height:0;line-height:1.15;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;overflow:hidden}
+.pick img{height:100%;width:100%;min-height:0;object-fit:contain;border-radius:6px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
 .pick img:not([src]){visibility:hidden}
-.pick b{display:block;color:var(--c);font-size:clamp(15px,2.2vw,20px)}.pick span{font-size:12px;color:var(--mute)}
+.pick b{display:block;max-width:100%;color:var(--c);font-size:clamp(12px,2vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}.pick span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;max-width:100%}
 .pick:hover,.pick:focus-visible{background:#1e2232;outline:none}
 .rot{display:none}
 @media (orientation:portrait) and (pointer:coarse){.rot{display:flex}}
@@ -113,7 +113,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
 #core{cursor:pointer}
 .wst{color:var(--teal);min-height:1.6em}
 .how{max-width:620px;text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6}.how h3{margin:4px 0;font-size:17px;color:var(--gold)}.how ol,.how ul{margin:0 0 6px;padding-inline-start:20px;color:var(--ink)}.how b{color:var(--teal)}.how[hidden]{display:none}
-@media(max-width:560px),(max-height:540px){.pick img{height:min(15vh,76px)}.ov h2{font-size:18px}.grid{gap:5px;max-height:84%}.pick span{display:none}.ov{gap:8px}.pick b{font-size:13px}}
+@media(max-width:560px),(max-height:540px){.ov h2{font-size:17px}.grid{height:82%}.pick span{display:none}.ov{gap:6px}.pick b{font-size:13px}}
 </style>
   <div class="touch" id="touch" hidden>
     <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
