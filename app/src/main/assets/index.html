@@ -129,6 +129,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
 #key.in{transition:left .25s,top .25s;animation:none}
 #core{cursor:pointer}
 .wst{color:var(--teal);min-height:1.6em}
+.songtip{color:var(--mute);font-size:13px;margin:0;max-width:760px}.songlist{width:min(760px,100%);overflow-y:auto;max-height:calc(100% - 130px);display:flex;flex-direction:column;gap:6px}.srow2{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;text-align:start}.srow2 b{flex:0 0 32%;font-size:14px}.srow2 span{flex:1;min-width:0;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow2 span.on{color:var(--gold)}.srow2 .btn{padding:6px 12px;min-height:36px}
 .wsep{grid-column:1/-1;margin:6px 0 0;color:var(--gold);font-size:15px}.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(900px,100%);overflow-y:auto;max-height:calc(100% - 70px);touch-action:pan-y}
 .wcard{font:inherit;color:#fff;text-align:start;border:2px solid var(--c);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px}
 .wcard b{font-size:clamp(16px,2.4vw,22px);text-shadow:0 2px 6px #000}.wcard small{color:#e8e6f0;text-shadow:0 1px 4px #000;font-size:12px;line-height:1.5}.wcard .wd{font-size:13px;color:#fff;opacity:.9}.wcard .ok{position:absolute;top:6px;inset-inline-end:8px;color:var(--gold);font-weight:800;font-size:13px}
@@ -203,10 +204,11 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
     <div class="coins"><svg viewBox="0 0 24 24" class="coin" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EF9F27"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffd98a" stroke-width="1.5"/><path d="M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5z" fill="#fff4d6"/></svg><b class="coinN">0</b></div>
     <div class="mbtns"><button class="btn big" id="mPlay">لعب</button><button class="btn alt big" id="mShop">المتجر</button><button class="btn gold big" id="mDaily" hidden>هدية اليوم +50</button></div>
     <p class="mstat" id="mStat"></p>
-    <div class="row"><button class="btn alt sm" id="mMusic"></button><button class="btn alt sm" id="mSound"></button></div>
+    <div class="row"><button class="btn alt sm" id="mSongs">🎵 أغانيك</button><button class="btn alt sm" id="mMusic"></button><button class="btn alt sm" id="mSound"></button></div>
   </div>
   <div class="ov" id="shopOv" hidden><div class="selhead"><button class="ib" id="shopBack">رجوع</button><h2>المتجر</h2><div class="coins sm"><svg viewBox="0 0 24 24" class="coin" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EF9F27"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffd98a" stroke-width="1.5"/><path d="M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5z" fill="#fff4d6"/></svg><b class="coinN">0</b></div></div><div class="shoplist" id="shopList"></div></div>
   <div class="ov" id="heroOv" hidden><div class="hcard"><img id="hImg" alt=""><div class="hinfo"><span class="tier" id="hTier"></span><h2 id="hName"></h2><p id="hTitle"></p><p class="hel" id="hEl"></p><div class="stats" id="hStats"></div><p class="hmoves" id="hMoves"></p><p class="hmsg" id="hMsg"></p><div class="row" id="hBtns"></div></div></div></div>
+  <div class="ov" id="songOv" hidden><div class="selhead"><button class="ib" id="songBack">رجوع</button><h2>أغانيك</h2><span style="min-width:60px"></span></div><p class="songtip">اختار أغنية من تلفونك (MP3 أو فيديو) لأي مكان. تنحفظ باللعبة وتشتغل بدل موسيقى اللعبة. العوالم اللي ما إلها أغنية تاخذ أغنية "كل المعارك" إذا اخترتها.</p><div class="songlist" id="songList"></div><p class="songtip" id="songMsg"></p><input type="file" id="songIn" accept="audio/*,video/*,.mp3,.m4a,.mp4,.aac,.ogg,.wav" hidden></div>
   <div class="ov" id="worldOv" hidden><div class="selhead"><button class="ib" id="worldBack">رجوع</button><h2>اختار العالم</h2><span style="width:60px"></span></div><div class="wgrid" id="wgrid"></div></div>
   <div class="ov" id="modeOv" hidden>
     <h2>اختار الطور</h2>
@@ -1211,7 +1213,7 @@ const joyEnd=e=>{if(e.pointerId!==jid)return;jid=null;inp.mx=inp.my=0;knob.style
 const coinEls=()=>document.querySelectorAll('.coinN');function paintCoins(){coinEls().forEach(e=>e.textContent=SV.coins.toLocaleString('en-US'))}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function paintMenu(){paintCoins();$('mDaily').hidden=SV.daily===today();$('mStat').textContent='انتصارات: '+SV.wins+' · سلسلة الفوز: '+SV.streak+' · الأبطال: '+CH.filter(owned).length+' / '+CH.length+' · العوالم: '+(SV.done||[]).length+' / '+WORLDS.length;paintMus()}
-function openMenu(){['modeOv','diffOv','sel','shopOv','heroOv','over','worldOv'].forEach(id=>show(id,false));show('menuOv');state='menu';paintMenu();music(-2)}
+function openMenu(){['modeOv','diffOv','sel','shopOv','heroOv','over','worldOv','songOv'].forEach(id=>show(id,false));show('menuOv');state='menu';paintMenu();music(-2)}
 $('go').onclick=()=>{ac();S.ui(660);show('splash',false);openMenu();makeThumbs()};
 $('mPlay').onclick=()=>{S.ui(520);show('menuOv',false);show('modeOv')};
 $('mShop').onclick=()=>{S.ui(520);show('menuOv',false);renderShop();show('shopOv')};
@@ -1254,10 +1256,10 @@ let thumbsDone=false;function makeThumbs(){if(thumbsDone)return;thumbsDone=true;
   tr.render(ts,tc);thumbs[i]=tr.domElement.toDataURL('image/webp',.82);if(thumbs[i].indexOf('image/webp')<0)thumbs[i]=tr.domElement.toDataURL('image/png');try{localStorage.setItem('falak_th4_'+CH[i].id,thumbs[i])}catch(e){}document.querySelectorAll(`img[data-ti="${i}"]`).forEach(im=>im.src=thumbs[i]);if($('hBtns').dataset.i==i&&!$('heroOv').hidden)$('hImg').src=thumbs[i];
   ts.remove(m.root);m.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});i++;setTimeout(step,25)};setTimeout(step,60)}
 function paintMus(){const t='الموسيقى: '+(musMuted?'مكتومة':'تشتغل'),t2='الصوت: '+(muted?'مكتوم':'يشتغل');$('mMusic').textContent=t;$('pMusic').textContent=t;$('mSound').textContent=t2;if($('mute'))$('mute').textContent=t2}
-function togMus(){musMuted=!musMuted;try{localStorage.setItem('falak_music',musMuted?'1':'0')}catch(e){}if(musG)musG.gain.value=musMuted||muted?0:.85;paintMus()}
-function togSnd(){muted=!muted;try{localStorage.setItem('hexmute',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:.9;paintMus();if(!muted)S.ui()}
+function togMus(){musMuted=!musMuted;if(myAud)myAud.muted=musMuted||muted;try{localStorage.setItem('falak_music',musMuted?'1':'0')}catch(e){}if(musG)musG.gain.value=musMuted||muted?0:.85;paintMus()}
+function togSnd(){muted=!muted;if(myAud)myAud.muted=musMuted||muted;try{localStorage.setItem('hexmute',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:.9;paintMus();if(!muted)S.ui()}
 $('mMusic').onclick=togMus;$('pMusic').onclick=togMus;$('mSound').onclick=togSnd;
-function togglePause(){if(state!=='fight')return;paused=!paused;show('pause',paused)}
+function togglePause(){if(state!=='fight')return;paused=!paused;show('pause',paused);if(myAud){if(paused)myAud.pause();else myAud.play().catch(()=>{})}}
 $('pbtn').onclick=togglePause;$('howB').onclick=()=>{const h=$('how');h.hidden=!h.hidden};$('mute').onclick=togSnd;$('resume').onclick=togglePause;$('menu').onclick=toMenu;
 $('qrow').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qMode=+b.dataset.q;try{localStorage.setItem('hexq',qMode)}catch(err){}if(qMode>=0)Q=qMode;else Q=MOBILE?1:2;applyQ()});
 
@@ -1265,6 +1267,31 @@ $('qrow').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!
 const supB=document.querySelector('.tbn[data-k="super"]'),evB=document.querySelector('.tbn[data-k="evo"]'),spB=document.querySelector('.tbn[data-k="special"]');
 function tryEvo(f){if(!f||f.ko||state!=='fight'||cine)return;if(f.evo){hint('إنت متطور هسه',50);return}if((f.ev||0)<100){hint('شريط التطوير '+Math.floor(f.ev||0)+'%',50);return}
  f.evo=true;f.ev=0;f.hp=Math.min(f.max,f.hp+35);S.evolve();voice('evolve');spark(V3(f.p.x,2,f.p.z),f.c.a,60,.45);pillar(f.p,f.c.a,22,.9,34);gRing(f.p,f.c.a,7,28);gRing(f.p,0xffffff,4,18);shake=.7;flashS(.8);say(f.c.n+' المتطور!',100)}
+
+/* ---------- user songs (IndexedDB) ---------- */
+let SONGN={};try{SONGN=JSON.parse(localStorage.getItem('nizal_songn')||'{}')||{}}catch(e){SONGN={}}
+const saveSN=()=>{try{localStorage.setItem('nizal_songn',JSON.stringify(SONGN))}catch(e){}};
+const SDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);try{const r=indexedDB.open('nizal_songs',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
+ tx(mode,fn){return this.open().then(db=>new Promise((res,rej)=>{const t=db.transaction('s',mode),st=t.objectStore('s');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))},
+ put(k,v){return this.tx('readwrite',st=>st.put(v,k))},get(k){return this.tx('readonly',st=>st.get(k))},del(k){return this.tx('readwrite',st=>st.delete(k))}};
+let myAud=null,myUrl=null,mySlot=null,lastMus=-2;
+function stopSong(){if(myAud){try{myAud.pause();myAud.removeAttribute('src');myAud.load()}catch(e){}}if(myUrl)URL.revokeObjectURL(myUrl);myAud=null;myUrl=null;mySlot=null}
+function songSlot(s){if(s>=0)return SONGN['w'+world]?'w'+world:(SONGN.fight?'fight':null);return SONGN.menu?'menu':null}
+function playSong(slot){if(mySlot===slot&&myAud){myAud.muted=musMuted||muted;if(myAud.paused)myAud.play().catch(()=>{});return}
+ stopSong();mySlot=slot;SDB.get(slot).then(v=>{if(mySlot!==slot)return;if(!v||!v.b){delete SONGN[slot];saveSN();mySlot=null;music(lastMus);return}
+  myUrl=URL.createObjectURL(v.b);myAud=new Audio(myUrl);myAud.loop=true;myAud.volume=.6;myAud.muted=musMuted||muted;myAud.play().catch(()=>{})}).catch(()=>{mySlot=null})}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let songCur=null;
+function renderSongs(){const rows=[['menu','القائمة الرئيسية'],['fight','كل المعارك']].concat(WORLDS.map((w,k)=>['w'+k,w.n]));
+ $('songList').innerHTML=rows.map(([k,n])=>`<div class="srow2"><b>${n}</b><span class="${SONGN[k]?'on':''}">${SONGN[k]?'🎵 '+esc(SONGN[k]):'موسيقى اللعبة'}</span><button class="btn sm" data-pick="${k}">اختار</button>${SONGN[k]?`<button class="btn alt sm" data-del="${k}">شيل</button>`:''}</div>`).join('')}
+$('songList').addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),d=e.target.closest('[data-del]');
+ if(p){songCur=p.dataset.pick;$('songIn').value='';$('songIn').click()}
+ if(d){const k=d.dataset.del;SDB.del(k).catch(()=>{});delete SONGN[k];saveSN();if(mySlot===k)stopSong();renderSongs();if(k==='menu')music(-2)}});
+$('songIn').addEventListener('change',()=>{const fl=$('songIn').files&&$('songIn').files[0];if(!fl||!songCur)return;const k=songCur;$('songMsg').textContent='جاري الحفظ…';
+ SDB.put(k,{n:fl.name,b:fl}).then(()=>{SONGN[k]=fl.name;saveSN();$('songMsg').textContent='انحفظت ✓ '+fl.name;if(mySlot===k)stopSong();renderSongs();if(k==='menu')music(-2)})
+  .catch(()=>{$('songMsg').textContent='ما انحفظت، جرّب ملف أصغر.'})});
+$('mSongs').onclick=()=>{S.ui(520);show('menuOv',false);renderSongs();$('songMsg').textContent='';show('songOv')};
+$('songBack').onclick=()=>{show('songOv',false);openMenu()};
 /* drag-to-scroll for lists (works in every WebView) */
 function dragScroll(el,axis){if(!el)return;el.style.touchAction='none';el.style.overflow=axis==='x'?'auto hidden':'hidden auto';let st=null,supp=false,raf=0;
  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;cancelAnimationFrame(raf);st={x:e.clientX,y:e.clientY,t:el.scrollTop,l:el.scrollLeft,m:false,v:0,lp:axis==='x'?e.clientX:e.clientY,lt:performance.now()}});
@@ -1273,7 +1300,7 @@ function dragScroll(el,axis){if(!el)return;el.style.touchAction='none';el.style.
  const end=()=>{if(!st)return;if(st.m){supp=true;let v=st.v;const step=()=>{if(Math.abs(v)<.4)return;if(axis==='x')el.scrollLeft-=v;else el.scrollTop-=v;v*=.93;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}st=null};
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
  el.addEventListener('click',e=>{if(supp){e.stopPropagation();e.preventDefault();supp=false}},true)}
-dragScroll($('grid'),'y');dragScroll($('tabs'),'x');dragScroll($('shopList'),'y');dragScroll($('wgrid'),'y');dragScroll(document.querySelector('.hcard'),'y');
+dragScroll($('grid'),'y');dragScroll($('tabs'),'x');dragScroll($('shopList'),'y');dragScroll($('wgrid'),'y');dragScroll(document.querySelector('.hcard'),'y');dragScroll($('songList'),'y');
 
 /* ---------- audio engine ---------- */
 let AC=null,mTimer=null,acomp=null,master=null,verbIn=null,noiseBuf=null;
@@ -1329,7 +1356,7 @@ const mtof=n=>440*Math.pow(2,(n-69)/12);
 function mnote(type,fq,t,dur,vol,cut,wet=.3,det=0){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=fq;if(det)o.detune.value=det;let node=o;if(cut){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);node=fl}
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.04,dur*.3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);node.connect(g);g.connect(musG);if(wet>0){const w=AC.createGain();w.gain.value=wet;g.connect(w).connect(verbIn)}o.start(t);o.stop(t+dur+.05)}
 function mnoise(t,dur,vol,f0,type='highpass'){const s2=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s2.buffer=noiseBuf;fl.type=type;fl.frequency.value=f0;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s2.connect(fl).connect(g).connect(musG);s2.start(t,Math.random());s2.stop(t+dur+.02)}
-function music(s){clearInterval(mTimer);mTimer=null;if(s===-1)return;try{ac()}catch(e){return}if(!musG){musG=AC.createGain();musG.connect(acomp)}musG.gain.value=musMuted||muted?0:.85;
+function music(s){clearInterval(mTimer);mTimer=null;if(s===-1){stopSong();return}lastMus=s;{const sl=songSlot(s);if(sl){playSong(sl);return}stopSong()}try{ac()}catch(e){return}if(!musG){musG=AC.createGain();musG.connect(acomp)}musG.gain.value=musMuted||muted?0:.85;
  const fight=s>=0,MU=fight?STAGES[s].mus:{r:50,pr:0,bpm:76,lead:'triangle',dr:-1,ap:0},root=MU.r,PROGS=[[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]],[[0,3,7],[5,8,12],[7,10,14],[0,3,7]],[[0,3,7],[1,5,8],[0,3,7],[-2,2,5]],[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],[[0,3,7],[5,9,12],[0,3,7],[5,9,12]],[[0,3,7],[-4,0,3],[5,8,12],[7,11,14]],[[0,5,7],[-2,3,7],[3,8,10],[5,10,12]]],prog=PROGS[MU.pr],spb=60/MU.bpm;let next=AC.currentTime+.15,step=0;
  let sd=(fight?world*131+s*17+7:3)>>>0;const rr=()=>{sd=(sd*1103515245+12345)>>>0;return(sd>>>8)/16777216};const SC=[0,3,5,7,10,12,15,17];const MEL=[...Array(16)].map((_,k)=>k%4===0||rr()<.55?Math.floor(rr()*7):null),MEL2=MEL.map((d,k)=>d==null?(rr()<.3?Math.floor(rr()*7):null):Math.min(7,d+(k%2)));const MI=['triangle','square','sine','sawtooth','triangle','sine'][(fight?world:0)%6],MO=[12,12,24,12,24,24][(fight?world:0)%6];
  mTimer=setInterval(()=>{if(!AC)return;if(paused&&fight){next=AC.currentTime+.1;return}while(next<AC.currentTime+.3){const bar=Math.floor(step/8),ch=prog[bar%4],b8=step%8;
