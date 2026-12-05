@@ -6,8 +6,8 @@ android {
         applicationId 'com.hexorbit.battle'
         minSdk 24
         targetSdk 34
-        versionCode 25
-        versionName '11.3'
+        versionCode 26
+        versionName '11.4'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
