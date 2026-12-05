@@ -70,7 +70,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
 .bar.ev{height:clamp(4px,.6vw,6px);margin-top:2px}.bar.ev i{background:linear-gradient(90deg,#b48cff,#5DCAA5)!important}
 .touch{--hc:#5DCAA5}
 .tbn{box-shadow:0 0 10px -2px var(--hc);transition:transform .1s}
-.tbn.evb{border-color:#b48cff;color:#e6dcff}
+.tbn.evb{border-color:#b48cff;color:#e6dcff}.tbn.shb{border-color:#7fd8ff;color:#dff6ff;--ac:#7fd8ff}.tbn.shb.on{background:#7fd8ff55;box-shadow:0 0 0 2px #7fd8ff,0 0 18px 4px #7fd8ff}
 .tbn.sup{--ac:#ffd84a}.tbn.evb{--ac:#c08aff}.tbn[data-k="special"]{--ac:var(--hc)}
 .tbn.aura{border-color:var(--ac,var(--hc));box-shadow:0 0 0 2px var(--ac,var(--hc)),0 0 20px 5px var(--ac,var(--hc));animation:aura .7s ease-in-out infinite alternate}
 .tbn[data-k="special"].aura{animation:none;box-shadow:0 0 0 2px var(--hc),0 0 14px 2px var(--hc)}
@@ -192,7 +192,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
     <div class="btns">
       <button class="tbn sup" data-k="super">سوبر</button><button class="tbn" data-k="special">خاصة</button><button class="tbn" data-k="jump">قفز</button>
       <button class="tbn" data-k="kick">ركلة</button><button class="tbn" data-k="punch">ضربة</button><button class="tbn evb" data-k="evo">تطوير</button>
-      <button class="tbn rg" data-k="rage" id="rgb" hidden>غضب</button>
+      <button class="tbn shb" data-k="block">درع</button><button class="tbn rg" data-k="rage" id="rgb" hidden>غضب</button>
     </div>
   </div>
   <div class="ov splash" id="splash">
@@ -241,7 +241,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
   <div class="ov" id="sel" hidden><div class="selhead"><button class="ib" id="selBack">رجوع</button><h2>اختار بطلك</h2><div class="coins sm"><svg viewBox="0 0 24 24" class="coin" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EF9F27"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffd98a" stroke-width="1.5"/><path d="M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5z" fill="#fff4d6"/></svg><b class="coinN">0</b></div></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div>
   <div class="ov" id="intro" hidden style="background:rgba(7,8,13,.55)"><p id="iS" style="font-size:clamp(14px,2vw,20px)"></p><h2 id="iT"></h2><p id="iV" style="font-size:clamp(16px,2.4vw,26px);color:var(--ink)"></p><p id="iStory" style="max-width:640px;color:#ffe9b0;font-size:clamp(14px,2vw,19px);margin:0"></p></div>
   <div class="ov" id="over" hidden><h2 id="overT"></h2><p id="overS"></p><div class="row" id="overB"></div></div>
-  <div class="ov" id="pause" hidden style="overflow-y:auto;justify-content:flex-start;padding-top:max(16px,4%)"><h2>إيقاف مؤقت</h2><div class="row"><button class="btn alt sm" id="howB">طريقة اللعب</button><button class="btn alt sm" id="pCombo">الكومبوات</button></div><div id="how" hidden class="how"><h3>السوبر والتطور</h3><ol><li>الشريط الذهبي = السوبر. لما يمتلي 100% يلمع زر <b>سوبر</b> بهالة، والسوبر يصرف الشريط كله.</li><li>الشريط البنفسجي = التطوير. لما يمتلي يلمع زر <b>تطوير</b> (أو حرف E)، اضغطه فيتطور بطلك: يكبر وتزيد قوته.</li><li>زر <b>خاصة</b> يلمع لما تكون الضربة الخاصة جاهزة. كل بطل إله ضربة خاصة مختلفة.</li></ol><h3>الحركات</h3><p style="margin:0 0 6px;color:var(--mute);font-size:13px">صوت المذيع: Kenney.nl (رخصة CC0)</p><ul><li><b>ضربة</b>: الضربة الخاصة بكل بطل. <b>ركلة</b>: أقوى وأبطأ.</li><li><b>خاصة</b>: ضربة خاصة بكل بطل (كرة، ثلاث رميات، موجة أرضية، مطر من فوق، انفجار، انتقال خاطف، أو رمح). <b>سوبر</b>: حركة سينمائية، تحتاج الشريط ممتلئ.</li><li><b>⚡ البوست</b>: ضربة + 4 ركلات بسرعة، مرة وحدة بكل معركة: تطور فوري وقوة وسرعة 10 ثواني، وتنفتح كومبوات البوست (ضربة×3، ركلة×3، ضربة ركلة ركلة، ركلة ضربة ضربة). القائمة الكاملة من زر <b>الكومبوات</b>.</li><li><b>الكومبوات</b> (كل 4 ثواني): ضربة ضربة ركلة = <b>الاندفاع</b> · ركلة ركلة ضربة = <b>الرفعة</b> (ترفع الخصم) · ضربة ركلة ضربة = <b>الدوامة</b> · ركلة ضربة ركلة = <b>الارتطام</b> (تقفز وتضرب الأرض).</li><li><b>قفز</b> مع اتجاه گدام = شقلبة لگدام، ومع اتجاه ورا = شقلبة لورا.</li><li><b>انحناء</b>: نزّل عصا الحركة لتحت. تتفادى الرميات وينقص الضرر.</li><li>بطور <b>2D</b>: لما تنزل صحتك تحت 30% تدخل الغضب ويطلع زر <b>غضب</b> لحركة سينمائية مرة وحدة بالجولة.</li></ul></div><p>جودة الرسم</p><p>جودة الرسم</p><div class="row" id="qrow"><button class="btn alt sm" data-q="-1">تلقائي</button><button class="btn alt sm" data-q="3">فائقة</button><button class="btn alt sm" data-q="2">عالية</button><button class="btn alt sm" data-q="1">متوسطة</button><button class="btn alt sm" data-q="0">منخفضة</button></div><div class="row"><button class="btn alt sm" id="mute">الصوت: يشتغل</button><button class="btn alt sm" id="pMusic"></button></div><div class="row"><button class="btn" id="resume">كمّل</button><button class="btn alt" id="menu">القائمة</button></div></div>
+  <div class="ov" id="pause" hidden style="overflow-y:auto;justify-content:flex-start;padding-top:max(16px,4%)"><h2>إيقاف مؤقت</h2><div class="row"><button class="btn alt sm" id="howB">طريقة اللعب</button><button class="btn alt sm" id="pCombo">الكومبوات</button></div><div id="how" hidden class="how"><h3>السوبر والتطور</h3><ol><li>الشريط الذهبي = السوبر. لما يمتلي 100% يلمع زر <b>سوبر</b> بهالة، والسوبر يصرف الشريط كله.</li><li>الشريط البنفسجي = التطوير. لما يمتلي يلمع زر <b>تطوير</b> (أو حرف E)، اضغطه فيتطور بطلك: يكبر وتزيد قوته.</li><li>زر <b>خاصة</b> يلمع لما تكون الضربة الخاصة جاهزة. كل بطل إله ضربة خاصة مختلفة.</li></ol><h3>الحركات</h3><p style="margin:0 0 6px;color:var(--mute);font-size:13px">صوت المذيع: Kenney.nl (رخصة CC0)</p><ul><li><b>ضربة</b>: الضربة الخاصة بكل بطل. <b>ركلة</b>: أقوى وأبطأ.</li><li><b>خاصة</b>: ضربة خاصة بكل بطل (كرة، ثلاث رميات، موجة أرضية، مطر من فوق، انفجار، انتقال خاطف، أو رمح). <b>سوبر</b>: حركة سينمائية، تحتاج الشريط ممتلئ.</li><li><b>درع</b> (اضغط مطولاً، أو حرف I): يصد الضربات والرميات وينقص الضرر كثير، بس ما تكدر تتحرك أو تضرب. الدرع يضعف مع كل صدّة، وإذا انكسر تدوخ ثانية. السوبر ما ينصد.</li><li><b>السوبر والغضب</b>: لازم تكون قريب من الخصم.</li><li><b>⚡ البوست</b>: ضربة + 4 ركلات بسرعة، مرة وحدة بكل معركة: تطور فوري وقوة وسرعة 10 ثواني، وتنفتح كومبوات البوست (ضربة×3، ركلة×3، ضربة ركلة ركلة، ركلة ضربة ضربة). القائمة الكاملة من زر <b>الكومبوات</b>.</li><li><b>الكومبوات</b> (كل 4 ثواني): ضربة ضربة ركلة = <b>الاندفاع</b> · ركلة ركلة ضربة = <b>الرفعة</b> (ترفع الخصم) · ضربة ركلة ضربة = <b>الدوامة</b> · ركلة ضربة ركلة = <b>الارتطام</b> (تقفز وتضرب الأرض).</li><li><b>قفز</b> مع اتجاه گدام = شقلبة لگدام، ومع اتجاه ورا = شقلبة لورا.</li><li><b>انحناء</b>: نزّل عصا الحركة لتحت. تتفادى الرميات وينقص الضرر.</li><li>بطور <b>2D</b>: لما تنزل صحتك تحت 30% تدخل الغضب ويطلع زر <b>غضب</b> لحركة سينمائية مرة وحدة بالجولة.</li></ul></div><p>جودة الرسم</p><p>جودة الرسم</p><div class="row" id="qrow"><button class="btn alt sm" data-q="-1">تلقائي</button><button class="btn alt sm" data-q="3">فائقة</button><button class="btn alt sm" data-q="2">عالية</button><button class="btn alt sm" data-q="1">متوسطة</button><button class="btn alt sm" data-q="0">منخفضة</button></div><div class="row"><button class="btn alt sm" id="mute">الصوت: يشتغل</button><button class="btn alt sm" id="pMusic"></button></div><div class="row"><button class="btn" id="resume">كمّل</button><button class="btn alt" id="menu">القائمة</button></div></div>
   <div class="ov" id="watchOv" hidden>
     <h2 style="font-size:clamp(18px,2.6vw,28px)">ساعة المدار السداسي</h2>
     <div class="wwrap" id="wb">
@@ -280,7 +280,7 @@ h1{margin:0;font-size:clamp(22px,3.6vw,36px);line-height:1.05;font-weight:800}
 kbd{font:inherit;background:#0b0d14;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--ink)}
 </style>
 <section class="help">
-  <div class="card"><h3>الكيبورد</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>Space</kbd> قفز (مع اتجاه = شقلبة لگدام أو لورا) · <kbd>C</kbd> انحناء · <kbd>J</kbd> الضربة الخاصة بالبطل · <kbd>L</kbd> ركلة (بالجو = ركلة طائرة) · <kbd>K</kbd> رمية · <kbd>U</kbd> سوبر · <kbd>R</kbd> حركة الغضب (2D) · <kbd>E</kbd> تطوير · <kbd>P</kbd> إيقاف</p></div>
+  <div class="card"><h3>الكيبورد</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> حركة · <kbd>Space</kbd> قفز (مع اتجاه = شقلبة لگدام أو لورا) · <kbd>C</kbd> انحناء · <kbd>J</kbd> الضربة الخاصة بالبطل · <kbd>L</kbd> ركلة (بالجو = ركلة طائرة) · <kbd>K</kbd> رمية · <kbd>U</kbd> سوبر · <kbd>R</kbd> حركة الغضب (2D) · <kbd>E</kbd> تطوير · <kbd>I</kbd> درع · <kbd>P</kbd> إيقاف</p></div>
   <div class="card"><h3>الأبطال والمتجر</h3><p>95 بطل من 15 عنصر. اربح عملات من الجولات (كل ما زادت الصعوبة زادت العملات) واشتري الأبطال النادرة والملحمية والأسطورية من المتجر. كل بطل إله ضربة مختلفة، وسوبر خاص بيه، وحركة غضب سينمائية مالته. مثلاً Umbrael يضرب بشفرة، وThornwald بسوط، وTerrok بقبضة تهز الأرض.</p></div>
   <div class="card"><h3>التطور والغضب</h3><p>لما يمتلي الشريط البنفسجي اضغط زر تطوير. وبطور 2D لما تنزل صحتك تحت 30% يطلعلك زر غضب.</p></div>
 </section>
@@ -862,6 +862,8 @@ function dirTo(f,o){const d=V3().subVectors(o.p,f.p);d.y=0;if(mode==='2d')d.z=0;
 let hintT=0;function hint(t,d){$('hint').textContent=t;hintT=d}
 function act(f,o,cmd){
  if(f.ko)return;
+ if(f.gbT>0){f.gbT--;f.block=false;f.crouch=false;f.v.x*=.7;f.v.z*=.7;if(f.gbT%8===0)spark(V3(f.p.x,2.5*(f.bs||1),f.p.z),0xffe14a,3,.05,18,0);return}
+ f.block=!!cmd.block&&f.onG&&!f.atk&&!f.flip;if(f.block){const d=dirTo(f,o);f.yaw=Math.atan2(d.x,d.z);f.crouch=false;f.v.x*=.6;f.v.z*=.6;return}
  f.crouch=!!cmd.crouch&&f.onG&&!f.atk;
  const sp=(f.evo?.15:.125)*(f.boostT>0?1.15:1)*f.c.spdF*(f.crouch?.35:1)*(f.slowT>0?.5:1);const flipping=!!f.flip;
  let mv=V3();
@@ -875,8 +877,8 @@ function act(f,o,cmd){
  if(!f.atk&&cmd.kick&&!f.onG&&!f.flip&&f.p.y>.6){f.atk='dive';f.at=0;f.hitDone=false;const d=dirTo(f,o);f.yaw=Math.atan2(d.x,d.z);f.v.x=d.x*.3;f.v.z=d.z*.3;f.v.y=-.32;S.kick()}
  if(!f.ai&&(cmd.punch||cmd.kick)){f.seq=(f.seq||[]).filter(e=>tick-e[1]<100);f.seq.push([cmd.kick?'k':'p',tick]);comboCheck(f,o)}if(!f.atk&&(cmd.punch||cmd.kick)){f.atk=cmd.kick?'kick':'strike';f.at=0;f.hitDone=false;const d=dirTo(f,o);f.yaw=Math.atan2(d.x,d.z);if(cmd.kick)S.kick()}
  if(cmd.special){if(f.cd<=0){f.cd=180;if(!f.ai)mProg('special');shoot(f,o)}else if(!f.ai&&f===meF())hint('الضربة الخاصة بعد '+Math.ceil(f.cd/60)+' ثانية',30)}
- if(cmd.super&&f.scd<=0&&!cine){if(f.en>=100){f.en=0;f.scd=90;if(!f.ai)mProg('super');startCine(f,o,'super')}else if(!f.ai&&f===meF())hint('السوبر يحتاج الشريط ممتلئ ('+Math.floor(f.en)+'%)',60)}
- if(cmd.rage&&f.rage&&mode==='2d'&&!cine&&!o.ko)startCine(f,o,'rage')}
+ if(cmd.super&&f.scd<=0&&!cine){if(f.en>=100&&!closeTo(f,o)){if(!f.ai&&f===meF())hint('قرّب من الخصم حتى تسوي السوبر',50)}else if(f.en>=100){f.en=0;f.scd=90;if(!f.ai)mProg('super');startCine(f,o,'super')}else if(!f.ai&&f===meF())hint('السوبر يحتاج الشريط ممتلئ ('+Math.floor(f.en)+'%)',60)}
+ if(cmd.rage&&f.rage&&mode==='2d'&&!cine&&!o.ko){if(closeTo(f,o))startCine(f,o,'rage');else if(!f.ai&&f===meF())hint('قرّب من الخصم حتى تسوي الغضب',50)}}
 const SHPG=[null,()=>new T.OctahedronGeometry(.38),()=>new T.TorusGeometry(.42,.09,8,24),()=>new T.ConeGeometry(.22,1.1,6),()=>new T.IcosahedronGeometry(.36,0)];
 const PG={bolt:()=>new T.OctahedronGeometry(.32),sound:()=>new T.TorusGeometry(.45,.07,8,24),blade:()=>new T.ConeGeometry(.18,1,3),ice:()=>new T.OctahedronGeometry(.4,0),
  vine:()=>new T.CylinderGeometry(.1,.1,1.4,6),sand:()=>new T.DodecahedronGeometry(.42),quake:()=>new T.ConeGeometry(.5,1.2,5),spark:()=>new T.IcosahedronGeometry(.3,1),clone:()=>RB(.9,1.5,.5),fire:()=>new T.IcosahedronGeometry(.36,1),water:()=>new T.SphereGeometry(.34,16,12),wind:()=>new T.TorusGeometry(.4,.06,6,24),light:()=>new T.OctahedronGeometry(.3,0),void:()=>new T.SphereGeometry(.3,16,12),time:()=>new T.TorusGeometry(.38,.05,6,24)};
@@ -901,7 +903,7 @@ function shoot(f,o){const c=f.c,d=dirTo(f,o);f.yaw=Math.atan2(d.x,d.z);S.launch(
  default:mkP(hand.clone(),d.clone().multiplyScalar(.33),scaleDmg(f,11),{home:.03,sc:1.55,big:1,r:1.4,kb:.5})}}
 function vortexStep(q){const tg=q.f===P1?P2:P1;q.o.rotation.y+=.3;q.o.rotation.x+=.1;q.o.scale.setScalar(1.4+Math.sin(q.age*.3)*.25);q.l--;if(tick%3===0)spark(q.o.position,q.f.c.a,3,.14,14,0);if(q.age%10===0)gRing(V3(q.o.position.x,0,q.o.position.z),q.f.c.a,2.2,12);if(tg.ko)return;
  const d=V3().subVectors(q.o.position,tg.p);d.y=0;const L=d.length();if(L<4.2&&L>.05){tg.v.x+=d.x/L*.014;tg.v.z+=d.z/L*.014;if(q.age%15===0&&L<2.6)hurt(tg,q.f,q.dmg,d.clone().normalize().negate(),.05,false)}}
-function hurt(o,by,d,dir,kb,heavy){if(o.ko)return;if(o.crouch)d*=.6;o.hf=7;o.hp=Math.max(0,o.hp-d);if(gm==='train'&&o===P2){trD+=d;if(o.hp<=0){o.hp=o.max;say('الدمية رجعت صحتها',40)}}o.hurt=12;o.v.x+=dir.x*kb;o.v.z+=dir.z*kb;if(!o.onG)o.v.y=.12;
+function hurt(o,by,d,dir,kb,heavy){if(o.ko)return;if(o.block&&!(cine&&cine.f===by)){o.gd=(o.gd==null?100:o.gd)-d*4.5;d*=.15;kb*=.25;heavy=false;spark(V3(o.p.x,o.p.y+1.4*(o.bs||1),o.p.z),0x9fe8ff,14,.2);vRing(V3(o.p.x,o.p.y+1.4,o.p.z),dir,0x9fe8ff,1.8,10);S.strike('ice',0,.6);if(o.gd<=0){o.gd=0;o.block=false;o.gbT=70;say('الدرع انكسر!',60);gRing(o.p,0xffe14a,3,18);spark(V3(o.p.x,1.6,o.p.z),0x9fe8ff,40,.35);shake=Math.max(shake,.4)}}if(o.crouch)d*=.6;o.hf=7;o.hp=Math.max(0,o.hp-d);if(gm==='train'&&o===P2){trD+=d;if(o.hp<=0){o.hp=o.max;say('الدمية رجعت صحتها',40)}}o.hurt=12;o.v.x+=dir.x*kb;o.v.z+=dir.z*kb;if(!o.onG)o.v.y=.12;
  by.en=Math.min(100,by.en+(by.evo?5.5:4));o.en=Math.min(100,o.en+2.5);by.ev=Math.min(100,(by.ev||0)+3);o.ev=Math.min(100,(o.ev||0)+4);if(by.ai&&by.lvl>=2)by.think=Math.min(by.think,Math.max(2,8-by.lvl*1.5));shake=Math.max(shake,heavy?.5:.3);hitStop=heavy?5:3;by.combo++;by.comboT=50;if(by===P1){trC=Math.max(trC,by.combo);if(by.combo===6||by.combo===8)mProg('combo',by.combo);if(heavy&&o.onG&&!o.ko)crack(o.p,by.c.a);if(by.combo===4)voice('combo',1);else if(by.combo===8)voice('multi_kill',1)}
  const pt=V3(o.p.x,o.p.y+(o.crouch?.9:1.6),o.p.z);spark(pt,by.c.a,heavy?26:14,.28);spark(pt,0xffffff,6,.2,14);vRing(pt,dir,by.c.a,2,10);impact(pt,by.c.a,heavy?6:3.5);if(grade)grade.uniforms.ab.value=heavy?.014:.007;S.hit(by.c.t,heavy);
  if(mode==='2d'&&!o.rage&&!o.rageUsed&&o.hp>0&&o.hp<o.max*.3){o.rage=true;say(o.c.n+': غضب!',70);S.rageOn();voice('rage');spark(V3(o.p.x,1.5,o.p.z),0xff2a1a,40,.35)}
@@ -917,7 +919,7 @@ function physics(f,o){
   if(!f.hitDone&&f.at>=A.from&&f.at<=A.to){const d=V3().subVectors(o.p,f.p),dy=Math.abs(d.y);d.y=0;const fw=fwOf(f),dl=d.length();
    if(dl<A.reach*(f.evo?1.2:1)*(f.bs||1)&&dy<1.6&&(A.arc<-1||d.normalize().dot(fw)>A.arc)){f.hitDone=true;hurt(o,f,scaleDmg(f,A.dmg),dl>1e-3?d:fw,A.kb,f.atk==='kick'||A.dmg>9);if(A.slow)o.slowT=A.slow}}
   if(f.at>=A.dur)f.atk=null}
- if(f.evo&&tick%5===0)spark(V3(f.p.x+rnd(-.5,.5),f.p.y+rnd(.2,2.4)*(f.bs||1),f.p.z+rnd(-.5,.5)),f.c.a,1,.02,22,-.01);if(f.boss&&tick%24===0)gRing(f.p,0xff2a1a,2.4,22);if(f.boostT>0){f.boostT--;if(tick%2===0)spark(V3(f.p.x+rnd(-.6,.6),f.p.y+rnd(.1,2.6)*(f.bs||1),f.p.z+rnd(-.6,.6)),tick%4?f.c.a:0xffd84a,1,.03,20,-.012);if(tick%20===0)gRing(f.p,0xffd84a,2.2,18);if(f.boostT===0)say(f.c.n+': خلص البوست',50)}if(f.cd>0)f.cd--;if(f.scd>0)f.scd--;if(f.hurt>0)f.hurt--;if(f.cast>0)f.cast--;if(f.slowT>0)f.slowT--;if(f.comboT>0&&--f.comboT===0)f.combo=0}
+ if(f.evo&&tick%5===0)spark(V3(f.p.x+rnd(-.5,.5),f.p.y+rnd(.2,2.4)*(f.bs||1),f.p.z+rnd(-.5,.5)),f.c.a,1,.02,22,-.01);if(f.boss&&tick%24===0)gRing(f.p,0xff2a1a,2.4,22);if(!f.block&&(f.gd==null||f.gd<100))f.gd=Math.min(100,(f.gd==null?100:f.gd)+.3);if(f.boostT>0){f.boostT--;if(tick%2===0)spark(V3(f.p.x+rnd(-.6,.6),f.p.y+rnd(.1,2.6)*(f.bs||1),f.p.z+rnd(-.6,.6)),tick%4?f.c.a:0xffd84a,1,.03,20,-.012);if(tick%20===0)gRing(f.p,0xffd84a,2.2,18);if(f.boostT===0)say(f.c.n+': خلص البوست',50)}if(f.cd>0)f.cd--;if(f.scd>0)f.scd--;if(f.hurt>0)f.hurt--;if(f.cast>0)f.cast--;if(f.slowT>0)f.slowT--;if(f.comboT>0&&--f.comboT===0)f.combo=0}
 function aiCmd(f,o){const p=f.plan,L=f.lvl;if(o.ko)return{};
  const d=V3().subVectors(o.p,f.p);d.y=0;if(mode==='2d')d.z=0;const dist=d.length();d.normalize();const reach=f.c.st.reach;
  if(L>=1.8&&!f.atk&&f.onG){const oa=o.atk?atkOf(o):null;if(oa&&o.at<oa.from&&dist<oa.reach+.4&&Math.random()<(L-1.5)*.12){if(Math.random()<.5){p.crT=14;p.flipB=0}else{p.flipB=1}}
@@ -929,11 +931,11 @@ function aiCmd(f,o){const p=f.plan,L=f.lvl;if(o.ko)return{};
   p.jump=(o.p.y>1.2&&Math.random()<.5)||Math.random()<.04;
   p.atk=dist<reach+.25&&Math.abs(o.p.y-f.p.y)<1.6&&Math.random()<aggr?(Math.random()<.32?'kick':'strike'):null;
   if(!p.atk&&L>=2&&dist>reach&&dist<reach+3&&Math.random()<.12*L){p.flipF=1}
-  p.special=(f.c.sp==='nova'?dist<3.6:f.c.sp==='vortex'?dist>2&&dist<7:f.c.sp==='blink'?dist>2.4:dist>4.5)&&Math.random()<.22+L*.07;p.super=f.en>=100&&Math.random()<.03+L*.035;p.rage=f.rage&&Math.random()<.05+L*.05;
+  p.special=(f.c.sp==='nova'?dist<3.6:f.c.sp==='vortex'?dist>2&&dist<7:f.c.sp==='blink'?dist>2.4:dist>4.5)&&Math.random()<.22+L*.07;if(f.aiBlk>0)f.aiBlk--;else if(o.atk&&dist<3.2&&f.onG&&!f.atk&&Math.random()<[.02,.05,.1,.16][Math.min(3,Math.floor(L))])f.aiBlk=22;p.super=f.en>=100&&dist<3.6&&Math.random()<.03+L*.035;p.rage=f.rage&&dist<3.6&&Math.random()<.05+L*.05;
   const inc=projs.some(q=>q.f===o&&q.kind!=='quake'&&q.o.position.distanceTo(f.p)<7);if(inc&&Math.random()<.15+L*.15)p.crT=24}
  if(p.crT>0)p.crT--;
  let mv=p.mv,jump=p.jump;if(p.flipF){mv=d.clone();jump=1;p.flipF=0}else if(p.flipB){mv=d.clone().negate();jump=1;p.flipB=0}
- const r={mv,jump,punch:p.atk==='strike',kick:p.atk==='kick',special:p.special,super:p.super,rage:p.rage,crouch:p.crT>0};p.atk=null;p.special=false;p.super=false;p.rage=false;p.jump=false;return r}
+ const r={block:f.aiBlk>0,mv,jump,punch:p.atk==='strike',kick:p.atk==='kick',special:p.special,super:p.super,rage:p.rage,crouch:p.crT>0};p.atk=null;p.special=false;p.super=false;p.rage=false;p.jump=false;return r}
 
 /* ---------- KO + victory ---------- */
 let winF=null,koClock=0;
@@ -1106,7 +1108,7 @@ function pose(f){const m=f.m,s=(f.evo?1.2:1)*(f.bs||1),t=tick;m.root.scale.setSc
  let dy=((f.yaw-m.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;m.root.rotation.y+=dy*.3;
  const run=Math.hypot(f.v.x,f.v.z)>.03&&f.onG,ph=t*.32,sw=run?Math.sin(ph):0;
  const A=m.aL,B=m.aR,LL=m.lL,LR=m.lR;
- if(f.blob){f.blob.visible=!R.shadowMap.enabled&&!(f.ko&&f.koT>78);f.blob.position.set(f.p.x,.03,f.p.z);const hs=Math.max(.35,1-f.p.y*.12)*1.8*(f.bs||1);f.blob.scale.set(hs,hs,hs)}if(f.hf>0&&f.mats){f.hf--;const k=f.hf/7;f.mats.forEach(x=>{x.m.emissive.setRGB(1,1,1);x.m.emissiveIntensity=x.b+1.6*k});if(!f.hf)f.mats.forEach(x=>{x.m.emissive.copy(x.c);x.m.emissiveIntensity=x.b})}if(f.ko){koPose(f,m,A,B,LL,LR);return}if(f.win){winPose(f,m,A,B,LL,LR);return}if(f.spinT>0){f.spinT--;m.root.rotation.y=f.yaw+(24-f.spinT)/24*6.283}
+ if(f.shield){const on=!!f.block&&!f.ko;f.shield.visible=on;if(on){const sc=(f.bs||1)*(f.evo?1.2:1),g=(f.gd==null?100:f.gd)/100;f.shield.position.set(f.p.x,f.p.y+1.3*sc,f.p.z);f.shield.scale.setScalar(sc*(1+Math.sin(tick*.3)*.02));f.shield.rotation.y+=.02;f.shW.material.opacity=.25+.35*g;f.shI.material.color.setRGB(1-g*.4,.55+.36*g,.6+.4*g)}}if(f.blob){f.blob.visible=!R.shadowMap.enabled&&!(f.ko&&f.koT>78);f.blob.position.set(f.p.x,.03,f.p.z);const hs=Math.max(.35,1-f.p.y*.12)*1.8*(f.bs||1);f.blob.scale.set(hs,hs,hs)}if(f.hf>0&&f.mats){f.hf--;const k=f.hf/7;f.mats.forEach(x=>{x.m.emissive.setRGB(1,1,1);x.m.emissiveIntensity=x.b+1.6*k});if(!f.hf)f.mats.forEach(x=>{x.m.emissive.copy(x.c);x.m.emissiveIntensity=x.b})}if(f.ko){koPose(f,m,A,B,LL,LR);return}if(f.win){winPose(f,m,A,B,LL,LR);return}if(f.spinT>0){f.spinT--;m.root.rotation.y=f.yaw+(24-f.spinT)/24*6.283}
  m.hips.position.y=1.05+(run?Math.abs(Math.sin(ph))*.06:Math.sin(t*.07)*.025);m.spine.rotation.set(run?.15:0,0,0);m.root.rotation.x=0;
  A.sh.rotation.set(-sw*.8,0,.12);A.el.rotation.set(run?-.6:-.25,0,0);B.sh.rotation.set(sw*.8,0,-.12);B.el.rotation.set(run?-.6:-.25,0,0);
  LL.th.rotation.set(sw*.9,0,0);LL.kn.rotation.set(run?Math.max(0,-Math.sin(ph))*1.2+.1:.05,0,0);LR.th.rotation.set(-sw*.9,0,0);LR.kn.rotation.set(run?Math.max(0,Math.sin(ph))*1.2+.1:.05,0,0);
@@ -1151,7 +1153,7 @@ function update(){
  if(hitStop>0){hitStop--;return}
  if(gm==='net'&&NET&&NET.cur){netAct()}else{if(gm==='train'){P1.en=Math.min(100,P1.en+.25);P1.ev=Math.min(100,(P1.ev||0)+.15)}if(inp.evo){inp.evo=0;tryEvo(P1)}const k={...inp};if(!MOBILE){k.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+inp.mx;k.my=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+inp.my}
  if((mode==='2d'&&(keys.KeyS||keys.ArrowDown||inp.my<-.6))||(mode==='3d'&&inp.my<-.8&&Math.abs(inp.mx)<.45))k.crouch=1;if(mode==='2d'&&(keys.KeyW||keys.ArrowUp||inp.my>.6))k.jump=1;
- act(P1,P2,k);inp.punch=inp.kick=inp.special=inp.super=inp.rage=0;if(!cine)act(P2,P1,gm==='train'?{}:aiCmd(P2,P1));if(P2.ai&&gm!=='train'&&diff>=2&&!P2.boostUsed&&!P2.ko&&!cine&&P2.hp<P2.max*.4)boostOn(P2,P1)}if(cine)return;physics(P1,P2);physics(P2,P1);
+ k.block=inp.block||keys.KeyI?1:0;act(P1,P2,k);inp.punch=inp.kick=inp.special=inp.super=inp.rage=0;if(!cine)act(P2,P1,gm==='train'?{}:aiCmd(P2,P1));if(P2.ai&&gm!=='train'&&diff>=2&&!P2.boostUsed&&!P2.ko&&!cine&&P2.hp<P2.max*.4)boostOn(P2,P1)}if(cine)return;physics(P1,P2);physics(P2,P1);
  for(const q of projs){if(q.delay>0){q.delay--;q.o.visible=false;continue}const wasV=q.o.visible;q.o.visible=true;if(!wasV&&q.erupt){pillar(V3(q.o.position.x,0,q.o.position.z),q.f.c.a,12,1.2,18);gRing(V3(q.o.position.x,0,q.o.position.z),q.f.c.a,3.5,20);crack(q.o.position,q.f.c.a);shake=Math.max(shake,.35)}q.age=(q.age||0)+1;if(q.cool>0)q.cool--;if(q.g)q.v.y-=q.g;if(q.vort){q.o.visible=true;vortexStep(q);continue}if(q.sp2!=null){q.bp.add(q.v);const ph=q.age*.32+q.sp2;q.o.position.copy(q.bp).addScaledVector(q.pp,Math.sin(ph)*.9);q.o.position.y+=Math.cos(ph)*.55}else q.o.position.add(q.v);if(q.boom&&q.age>36){const bk=V3(q.f.p.x,q.f.p.y+1.5,q.f.p.z).sub(q.o.position);if(bk.length()<1.2){q.l=0;continue}q.home=0;q.v.lerp(bk.normalize().multiplyScalar(.38),.18)}q.o.rotation.x+=.2;q.o.rotation.y+=.15;q.l--;const tg=q.f===P1?P2:P1;if(tg.ko)continue;
   const c=V3(tg.p.x,tg.p.y+(tg.crouch?.8:1.5),tg.p.z);
   if(q.home!==0&&q.kind!=='quake'){const w=c.clone().sub(q.o.position).normalize().multiplyScalar(q.v.length());q.v.lerp(w,q.home||.025);if(mode==='2d')q.v.z=0}
@@ -1226,7 +1228,7 @@ addEventListener('keydown',e=>{if(state!=='fight'&&state!=='ko')return;if(e.code
  if(e.code==='Space'){inp.jump=1;e.preventDefault()}if(e.code==='KeyC')inp.crouch=1;
  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys[e.code]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{keys[e.code]=0;if(e.code==='Space')inp.jump=0;if(e.code==='KeyC')inp.crouch=0});
-document.querySelectorAll('.tbn').forEach(b=>{const k=b.dataset.k,hold=k==='jump'||k==='crouch';
+document.querySelectorAll('.tbn').forEach(b=>{const k=b.dataset.k,hold=k==='jump'||k==='crouch'||k==='block';
  const on=e=>{e.preventDefault();b.classList.add('on');inp[k]=1},off=()=>{b.classList.remove('on');if(hold)inp[k]=0};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 const joy=$('joy'),knob=$('knob');let jid=null;
@@ -1421,10 +1423,11 @@ $('shopList').addEventListener('click',e=>{const wt=e.target.closest('[data-wt]'
 dragScroll($('shopTabs'),'x');
 let CBLOB=null;function prepFx(f){if(!CBLOB)CBLOB=ctex(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
  const b=new T.Mesh(GEO.plane||(GEO.plane=new T.PlaneGeometry(1,1)),new T.MeshBasicMaterial({map:CBLOB,transparent:true,depthWrite:false,opacity:.8}));b.rotation.x=-Math.PI/2;b.renderOrder=1;(stageG||scene).add(b);f.blob=b;
+ f.gd=100;{const sg=new T.Group(),w=new T.Mesh(new T.IcosahedronGeometry(1.55,1),new T.MeshBasicMaterial({color:f.c.a,wireframe:true,transparent:true,opacity:.5,depthWrite:false})),inn=new T.Mesh(new T.SphereGeometry(1.5,24,16),new T.MeshBasicMaterial({color:0x9fe8ff,transparent:true,opacity:.14,depthWrite:false,blending:T.AdditiveBlending}));sg.add(w,inn);sg.visible=false;(stageG||scene).add(sg);f.shield=sg;f.shW=w;f.shI=inn}
  f.mats=[];f.m.root.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(m.emissive&&!f.mats.some(x=>x.m===m))f.mats.push({m,b:m.emissiveIntensity,c:m.emissive.clone()})})})}
 
 /* ---------- online 1v1 (PeerJS / WebRTC, lockstep) ---------- */
-let NET=null,netMode='2d';const NETD=5,NVER='11.1',NETE={j:0,c:0,p:0,k:0,s:0,u:0,r:0,e:0};
+let NET=null,netMode='2d';const NETD=5,NVER='11.2',NETE={j:0,c:0,p:0,k:0,s:0,u:0,r:0,e:0};
 const PEEROPT=Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}},window.NIZAL_PEER||{});
 const meF=()=>gm==='net'&&NET?(NET.host?P1:P2):P1;
 let gSeed=1;const gRand=()=>{gSeed=(gSeed*1664525+1013904223)>>>0;return gSeed/4294967296},grnd=(a,b)=>a+(gm==='net'?gRand():Math.random())*(b-a);
@@ -1454,7 +1457,7 @@ function netStart(m){if(!NET)return;['over','netOv','sel','heroOv','pause'].forE
  NET.rin=new Map();NET.lin=new Map();NET.sync=new Map();NET.cur=null;NET.live=false;NET.stall=0;gm='net';startStage()}
 function sampleLocal(){const k={...inp};if(!MOBILE){k.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+inp.mx;k.my=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+inp.my}
  if((mode==='2d'&&(keys.KeyS||keys.ArrowDown||inp.my<-.6))||(mode==='3d'&&inp.my<-.8&&Math.abs(inp.mx)<.45))k.crouch=1;if(mode==='2d'&&(keys.KeyW||keys.ArrowUp||inp.my>.6))k.jump=1;
- const c={j:k.jump?1:0,c:k.crouch?1:0,p:k.punch?1:0,k:k.kick?1:0,s:k.special?1:0,u:k.super?1:0,r:k.rage?1:0,e:inp.evo?1:0};const rd=v=>Math.round(Math.max(-1,Math.min(1,v||0))*100)/100;
+ const c={b:(inp.block||keys.KeyI)?1:0,j:k.jump?1:0,c:k.crouch?1:0,p:k.punch?1:0,k:k.kick?1:0,s:k.special?1:0,u:k.super?1:0,r:k.rage?1:0,e:inp.evo?1:0};const rd=v=>Math.round(Math.max(-1,Math.min(1,v||0))*100)/100;
  if(mode==='2d')c.x=rd(k.mx);else{const sn=Math.sin(camYaw),co=Math.cos(camYaw);c.w=[rd(-sn*k.my+co*k.mx),rd(-co*k.my-sn*k.mx)]}
  inp.punch=inp.kick=inp.special=inp.super=inp.rage=0;inp.evo=0;return c}
 function netStep(){const T=tick+1;
@@ -1462,7 +1465,7 @@ function netStep(){const T=tick+1;
  if(!NET.host&&NET.sync.has(tick)){const a=NET.sync.get(tick);NET.sync.delete(tick);if(!P1.ko&&!P2.ko){P1.hp=a[0];P2.hp=a[1];P1.en=a[2];P2.en=a[3];P1.p.set(a[4],a[5],a[6]);P2.p.set(a[7],a[8],a[9]);P1.ev=a[10];P2.ev=a[11]}}
  const rem=T<=NETD?NETE:NET.rin.get(T);if(!rem)return false;const loc=T<=NETD?NETE:(NET.lin.get(T)||NETE);NET.cur=NET.host?{h:loc,g:rem}:{h:rem,g:loc};NET.rin.delete(T);NET.lin.delete(T);
  const c=sampleLocal();NET.lin.set(T+NETD,c);netSend({h:'in',t:T+NETD,i:c});NET.stall=0;return true}
-const unp=c=>({wv:c.w,mx:c.x||0,my:0,jump:c.j,crouch:c.c,punch:c.p,kick:c.k,special:c.s,super:c.u,rage:c.r});
+const unp=c=>({block:c.b,wv:c.w,mx:c.x||0,my:0,jump:c.j,crouch:c.c,punch:c.p,kick:c.k,special:c.s,super:c.u,rage:c.r});
 function netAct(){const H=NET.cur.h,G=NET.cur.g;NET.cur=null;if(H.e)tryEvo(P1);if(G.e)tryEvo(P2);act(P1,P2,unp(H));if(!cine)act(P2,P1,unp(G))}
 function netEnd(){slow=1;state='over';$('wintx').hidden=true;if(NET)NET.live=false;const me=meF(),win=!me.ko;voice(win?'you_win':'you_lose',1.2);music(-2);const rw=win?60:15,xp=win?40:15,up=addXP(me.c,xp);SV.coins+=rw;save();
  const op=me===P1?P2:P1;$('overT').textContent=win?'فزت على صاحبك! 🏆':'خسرت… '+op.c.n+' غلبك';$('overS').innerHTML='+'+rw+' عملة · +'+xp+' خبرة لـ'+me.c.n+(up?' · 🎉 صار مستوى '+up:'')+(NET&&!NET.host?'<br>صاحب الغرفة يكدر يبدي مباراة ثانية':'');
@@ -1496,6 +1499,7 @@ let comboFrom='menu';
 $('mCombo').onclick=()=>{S.ui(520);comboFrom='menu';show('menuOv',false);renderCombos();show('comboOv')};
 $('pCombo').onclick=()=>{comboFrom='pause';renderCombos();show('comboOv')};
 $('comboBack').onclick=()=>{show('comboOv',false);if(comboFrom==='menu')openMenu()};
+function closeTo(f,o){const d=V3().subVectors(o.p,f.p);const dy=Math.abs(d.y);d.y=0;return d.length()<4.2*(f.bs||1)&&dy<2.2}
 /* drag-to-scroll for lists (works in every WebView) */
 function dragScroll(el,axis){if(!el)return;el.style.touchAction='none';el.style.overflow=axis==='x'?'auto hidden':'hidden auto';let st=null,supp=false,raf=0;
  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;cancelAnimationFrame(raf);st={x:e.clientX,y:e.clientY,t:el.scrollTop,l:el.scrollLeft,m:false,v:0,lp:axis==='x'?e.clientX:e.clientY,lt:performance.now()}});
