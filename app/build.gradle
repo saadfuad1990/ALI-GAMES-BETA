@@ -9,5 +9,10 @@ android {
         versionCode 28
         versionName '12.1'
     }
+    flavorDimensions 'ed'
+    productFlavors {
+        full { dimension 'ed'; manifestPlaceholders = [appLabel: 'NIZAL'] }
+        free { dimension 'ed'; applicationIdSuffix '.free'; versionNameSuffix '-free'; manifestPlaceholders = [appLabel: 'NIZAL مفتوح'] }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
