@@ -44,6 +44,18 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        if (web != null) { web.evaluateJavascript("window.__appPause&&window.__appPause()", null); web.onPause(); }
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) { web.onResume(); web.evaluateJavascript("window.__appResume&&window.__appResume()", null); }
+    }
+
+    @Override
     protected void onActivityResult(int rq, int rc, Intent d) {
         super.onActivityResult(rq, rc, d);
         if (rq == 7 && fileCb != null) {
