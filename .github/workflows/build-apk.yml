@@ -14,7 +14,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
+      - name: Signing key
+        env:
+          KS: ${{ secrets.NIZAL_KEYSTORE }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/nizal.jks"; echo "NIZAL_KEYSTORE_FILE=$RUNNER_TEMP/nizal.jks" >> "$GITHUB_ENV"; echo "fixed key"; else echo "no key secret yet"; fi
       - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        env:
+          NIZAL_KEYPASS: ${{ secrets.NIZAL_KEYPASS }}
       - run: cp app/build/outputs/apk/debug/app-debug.apk FALAK.apk && cp FALAK.apk AliGames.apk && cp FALAK.apk NIZAL.apk
       - uses: actions/upload-artifact@v4
         with:

@@ -6,9 +6,24 @@ android {
         applicationId 'com.hexorbit.battle'
         minSdk 24
         targetSdk 34
-        versionCode 31
-        versionName '13.1'
+        versionCode 32
+        versionName '13.2'
         manifestPlaceholders = [appLabel: 'NIZAL']
     }
+    signingConfigs {
+        nizal {
+            def ks = System.getenv('NIZAL_KEYSTORE_FILE')
+            if (ks) { storeFile file(ks); storePassword System.getenv('NIZAL_KEYPASS'); keyAlias 'nizal'; keyPassword System.getenv('NIZAL_KEYPASS') }
+        }
+    }
+    buildTypes {
+        debug { if (System.getenv('NIZAL_KEYSTORE_FILE')) signingConfig signingConfigs.nizal }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
 }
