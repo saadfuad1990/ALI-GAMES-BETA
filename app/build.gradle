@@ -6,13 +6,9 @@ android {
         applicationId 'com.hexorbit.battle'
         minSdk 24
         targetSdk 34
-        versionCode 30
-        versionName '13.0'
-    }
-    flavorDimensions 'ed'
-    productFlavors {
-        full { dimension 'ed'; manifestPlaceholders = [appLabel: 'NIZAL'] }
-        free { dimension 'ed'; applicationIdSuffix '.free'; versionNameSuffix '-free'; manifestPlaceholders = [appLabel: 'NIZAL مفتوح'] }
+        versionCode 31
+        versionName '13.1'
+        manifestPlaceholders = [appLabel: 'NIZAL']
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

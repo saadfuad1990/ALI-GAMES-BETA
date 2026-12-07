@@ -14,14 +14,16 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - run: chmod +x gradlew && ./gradlew assembleFullDebug assembleFreeDebug --no-daemon
-      - run: cp app/build/outputs/apk/full/debug/app-full-debug.apk FALAK.apk && cp app/build/outputs/apk/free/debug/app-free-debug.apk NIZAL-Free.apk && cp FALAK.apk AliGames.apk && cp FALAK.apk NIZAL.apk
+      - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp app/build/outputs/apk/debug/app-debug.apk FALAK.apk && cp FALAK.apk AliGames.apk && cp FALAK.apk NIZAL.apk
       - uses: actions/upload-artifact@v4
         with:
           name: HexOrbitBattle-apk
           path: FALAK.apk
       - name: Remove old stickman file
-        run: gh release delete-asset latest NIZAL-Stick.apk -y || true
+        run: |
+          gh release delete-asset latest NIZAL-Stick.apk -y || true
+          gh release delete-asset latest NIZAL-Free.apk -y || true
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: softprops/action-gh-release@v2
@@ -31,7 +33,6 @@ jobs:
           body: نزّل ملف NIZAL.apk ونصّبه على التلفون.
           files: |
             NIZAL.apk
-            NIZAL-Free.apk
             FALAK.apk
             AliGames.apk
           make_latest: true
