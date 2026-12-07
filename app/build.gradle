@@ -12,7 +12,6 @@ android {
     flavorDimensions 'ed'
     productFlavors {
         full { dimension 'ed'; manifestPlaceholders = [appLabel: 'NIZAL'] }
-        stick { dimension 'ed'; applicationIdSuffix '.stick'; versionNameSuffix '-stick'; manifestPlaceholders = [appLabel: 'NIZAL ستيك'] }
         free { dimension 'ed'; applicationIdSuffix '.free'; versionNameSuffix '-free'; manifestPlaceholders = [appLabel: 'NIZAL مفتوح'] }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
