@@ -1443,8 +1443,8 @@ let CBLOB=null;function prepFx(f){if(!CBLOB)CBLOB=ctex(128,128,x=>{const g=x.cre
  f.mats=[];f.m.root.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(m.emissive&&!f.mats.some(x=>x.m===m))f.mats.push({m,b:m.emissiveIntensity,c:m.emissive.clone()})})})}
 
 /* ---------- online 1v1 (PeerJS / WebRTC, lockstep) ---------- */
-let NET=null,netMode='2d';const NETD=5,NVER='12.1',NETE={j:0,c:0,p:0,k:0,s:0,u:0,r:0,e:0};
-const PEEROPT=Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}},window.NIZAL_PEER||{});
+let NET=null,netMode='2d';const NETD=7,NVER='12.2',NETE={j:0,c:0,p:0,k:0,s:0,u:0,r:0,e:0};
+const PEEROPT=Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.relay.metered.ca:80'},{urls:'stun:stun.l.google.com:19302'},{urls:'turn:eu-central.relay.metered.ca:80',username:'c91148f773f8628206161dc6',credential:'BgQvUzhbl3UVMjds'},{urls:'turn:eu-central.relay.metered.ca:80?transport=tcp',username:'c91148f773f8628206161dc6',credential:'BgQvUzhbl3UVMjds'},{urls:'turn:eu-central.relay.metered.ca:443',username:'c91148f773f8628206161dc6',credential:'BgQvUzhbl3UVMjds'},{urls:'turns:eu-central.relay.metered.ca:443?transport=tcp',username:'c91148f773f8628206161dc6',credential:'BgQvUzhbl3UVMjds'}]}},window.NIZAL_PEER||{});
 const meF=()=>gm==='net'&&NET?(NET.host?P1:P2):P1;
 let gSeed=1;const gRand=()=>{gSeed=(gSeed*1664525+1013904223)>>>0;return gSeed/4294967296},grnd=(a,b)=>a+(gm==='net'?gRand():Math.random())*(b-a);
 function netUI(v){['netHome','netWait','netJoin'].forEach(id=>$(id).hidden=id!==v)}
@@ -1452,7 +1452,7 @@ function netSend(m){try{if(NET&&NET.conn&&NET.conn.open)NET.conn.send(m)}catch(e
 function netClose(){if(!NET)return;const p=NET.peer;netSend({h:'bye'});NET=null;setTimeout(()=>{try{p.destroy()}catch(e){}},250);if(gm==='net')gm='worlds'}
 function netLost(msg){if(!NET)return;const p=NET.peer;NET=null;try{p.destroy()}catch(e){}if(gm!=='net')return;state=state==='menu'?'menu':'over';['sel','heroOv','netOv','pause'].forEach(id=>show(id,false));
  $('overT').textContent='انقطع الاتصال';$('overS').textContent=msg||'صاحبك طلع أو النت انقطع.';$('overB').innerHTML='<button class="btn alt" data-a="menu">القائمة</button>';show('over');gm='worlds'}
-function netBind(c){NET.conn=c;c.on('open',()=>{$('netSt').textContent='اتصل! يجهز…';$('netSt2').textContent='اتصل!';netSend({h:'hi',v:NVER,mode:NET.host?netMode:null})});c.on('data',netRecv);c.on('close',()=>netLost());c.on('error',()=>netLost())}
+function netBind(c){NET.conn=c;const myN=NET;setTimeout(()=>{if(NET===myN&&NET&&!(NET.conn&&NET.conn.open)){const m='ما گدر يتصل. تأكدوا من النت، وجربوا مرة ثانية أو نفس الواي فاي.';$('netSt').textContent=m;$('netSt2').textContent=m}},20000);c.on('open',()=>{$('netSt').textContent='اتصل! يجهز…';$('netSt2').textContent='اتصل!';netSend({h:'hi',v:NVER,mode:NET.host?netMode:null})});c.on('data',netRecv);c.on('close',()=>netLost());c.on('error',()=>netLost())}
 function hostRoom(){if(!window.Peer){$('netSt').textContent='ما تحملت مكتبة الاتصال، تأكد من الإنترنت.';netUI('netWait');return}const code=String(10000+Math.floor(Math.random()*90000));let peer;try{peer=new Peer('nizal-'+code,PEEROPT)}catch(e){return}
  NET={host:true,peer,code,lp:null,rp:null};netUI('netWait');$('netCode').textContent=code;$('netSt').textContent='يتصل بالسيرفر…';
  peer.on('open',()=>{if(NET&&NET.peer===peer)$('netSt').textContent='ننتظر صاحبك يكتب الرمز…'});
@@ -1460,17 +1460,18 @@ function hostRoom(){if(!window.Peer){$('netSt').textContent='ما تحملت م�
  peer.on('connection',c=>{if(!NET||NET.conn){try{c.close()}catch(e){}return}netBind(c)})}
 function joinRoom(code){if(!window.Peer){$('netSt2').textContent='ما تحملت مكتبة الاتصال، تأكد من الإنترنت.';return}if(!/^\d{5}$/.test(code)){$('netSt2').textContent='الرمز 5 أرقام';return}$('netSt2').textContent='يتصل…';let peer;try{peer=new Peer(PEEROPT)}catch(e){return}NET={host:false,peer,code,lp:null,rp:null};
  peer.on('open',()=>{if(NET&&NET.peer===peer)netBind(peer.connect('nizal-'+code,{reliable:true}))});
- peer.on('error',e=>{if(!NET||NET.peer!==peer)return;$('netSt2').textContent=e.type==='peer-unavailable'?'الرمز غلط أو الغرفة مسكرة':'مشكلة بالاتصال ('+e.type+')';if(e.type==='peer-unavailable'){peer.destroy();NET=null}})}
+ peer.on('error',e=>{if(!NET||NET.peer!==peer)return;$('netSt2').textContent=e.type==='peer-unavailable'?'الرمز غلط أو الغرفة مسكرة':(e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'ما گدر يوصل للسيرفر، تأكد من النت':'مشكلة بالاتصال ('+e.type+')');if(e.type==='peer-unavailable'){peer.destroy();NET=null}})}
 function netRecv(m){if(!NET||!m)return;switch(m.h){
  case'hi':if(m.v!==NVER){netLost('لازم الاثنين عدهم نفس نسخة اللعبة.');return}if(!NET.host&&m.mode)mode=m.mode;else if(NET.host)mode=netMode;NET.ok=true;gm='net';diff=1;show('netOv',false);renderSel();show('sel');voice('choose_your_character',1);break;
  case'pick':NET.rp=m.i;netTryStart();break;
  case'start':if(!NET.host)netStart(m);break;
  case'in':if(NET.rin)NET.rin.set(m.t,m.i);break;
+ case'ib':if(NET.rin)for(const e of m.a)NET.rin.set(e[0],e[1]);break;
  case'sync':if(NET.sync)NET.sync.set(m.t,m.a);break;
  case'bye':netLost('صاحبك طلع من المباراة.');break}}
 function netTryStart(){if(!NET||!NET.host||NET.lp==null||NET.rp==null)return;const w=Math.floor(Math.random()*WORLDS.length),a=Math.floor(Math.random()*5),m={h:'start',mode,w,a,hi:NET.lp,gi:NET.rp,seed:Math.floor(Math.random()*4e9)};netSend(m);netStart(m)}
 function netStart(m){if(!NET)return;['over','netOv','sel','heroOv','pause'].forEach(id=>show(id,false));mode=m.mode;world=m.w;STAGES=[WORLDS[m.w].arenas[m.a]];stage=0;gSeed=m.seed>>>0||1;NET.hi=m.hi;NET.gi=m.gi;NET.last=m;
- view='std';NET.rin=new Map();NET.lin=new Map();NET.sync=new Map();NET.cur=null;NET.live=false;NET.stall=0;gm='net';startStage()}
+ view='std';NET.out=[];NET.rin=new Map();NET.lin=new Map();NET.sync=new Map();NET.cur=null;NET.live=false;NET.stall=0;gm='net';startStage()}
 function sampleLocal(){const k={...inp};if(!MOBILE){k.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+inp.mx;k.my=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+inp.my}
  if((mode==='2d'&&(keys.KeyS||keys.ArrowDown||inp.my<-.6))||(mode==='3d'&&inp.my<-.8&&Math.abs(inp.mx)<.45))k.crouch=1;if(mode==='2d'&&(keys.KeyW||keys.ArrowUp||inp.my>.6))k.jump=1;
  const c={b:(inp.block||keys.KeyI)?1:0,j:k.jump?1:0,c:k.crouch?1:0,p:k.punch?1:0,k:k.kick?1:0,s:k.special?1:0,u:k.super?1:0,r:k.rage?1:0,e:inp.evo?1:0};const rd=v=>Math.round(Math.max(-1,Math.min(1,v||0))*100)/100;
@@ -1480,7 +1481,7 @@ function netStep(){const T=tick+1;
  if(NET.host&&tick>0&&tick%60===0)netSend({h:'sync',t:tick,a:[P1.hp,P2.hp,P1.en,P2.en,P1.p.x,P1.p.y,P1.p.z,P2.p.x,P2.p.y,P2.p.z,P1.ev||0,P2.ev||0]});
  if(!NET.host&&NET.sync.has(tick)){const a=NET.sync.get(tick);NET.sync.delete(tick);if(!P1.ko&&!P2.ko){P1.hp=a[0];P2.hp=a[1];P1.en=a[2];P2.en=a[3];P1.p.set(a[4],a[5],a[6]);P2.p.set(a[7],a[8],a[9]);P1.ev=a[10];P2.ev=a[11]}}
  const rem=T<=NETD?NETE:NET.rin.get(T);if(!rem)return false;const loc=T<=NETD?NETE:(NET.lin.get(T)||NETE);NET.cur=NET.host?{h:loc,g:rem}:{h:rem,g:loc};NET.rin.delete(T);NET.lin.delete(T);
- const c=sampleLocal();NET.lin.set(T+NETD,c);netSend({h:'in',t:T+NETD,i:c});NET.stall=0;return true}
+ const c=sampleLocal();NET.lin.set(T+NETD,c);(NET.out=NET.out||[]).push([T+NETD,c]);if(NET.out.length>=2){netSend({h:'ib',a:NET.out});NET.out=[]}NET.stall=0;return true}
 const unp=c=>({block:c.b,wv:c.w,mx:c.x||0,my:0,jump:c.j,crouch:c.c,punch:c.p,kick:c.k,special:c.s,super:c.u,rage:c.r});
 function netAct(){const H=NET.cur.h,G=NET.cur.g;NET.cur=null;if(H.e)tryEvo(P1);if(G.e)tryEvo(P2);act(P1,P2,unp(H));if(!cine)act(P2,P1,unp(G))}
 function netEnd(){slow=1;state='over';$('wintx').hidden=true;if(NET)NET.live=false;const me=meF(),win=!me.ko;voice(win?'you_win':'you_lose',1.2);music(-2);const rw=win?60:15,xp=win?40:15,up=addXP(me.c,xp);SV.coins+=rw;save();
