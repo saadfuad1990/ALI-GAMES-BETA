@@ -14,8 +14,8 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - run: chmod +x gradlew && ./gradlew assembleFullDebug assembleFreeDebug --no-daemon
-      - run: cp app/build/outputs/apk/full/debug/app-full-debug.apk FALAK.apk && cp app/build/outputs/apk/free/debug/app-free-debug.apk NIZAL-Free.apk && cp FALAK.apk AliGames.apk && cp FALAK.apk NIZAL.apk
+      - run: chmod +x gradlew && ./gradlew assembleFullDebug assembleFreeDebug assembleStickDebug --no-daemon
+      - run: cp app/build/outputs/apk/full/debug/app-full-debug.apk FALAK.apk && cp app/build/outputs/apk/free/debug/app-free-debug.apk NIZAL-Free.apk && cp app/build/outputs/apk/stick/debug/app-stick-debug.apk NIZAL-Stick.apk && cp FALAK.apk AliGames.apk && cp FALAK.apk NIZAL.apk
       - uses: actions/upload-artifact@v4
         with:
           name: HexOrbitBattle-apk
@@ -28,6 +28,7 @@ jobs:
           files: |
             NIZAL.apk
             NIZAL-Free.apk
+            NIZAL-Stick.apk
             FALAK.apk
             AliGames.apk
           make_latest: true
