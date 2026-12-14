@@ -6,8 +6,8 @@ android {
         applicationId 'com.hexorbit.battle'
         minSdk 24
         targetSdk 34
-        versionCode 36
-        versionName '13.3'
+        versionCode 37
+        versionName '13.4'
         manifestPlaceholders = [appLabel: 'NIZAL']
     }
     signingConfigs {
